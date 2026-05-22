@@ -1,0 +1,240 @@
+---
+title: "Taller 2 - Google Earth Engine e Integración SIG"
+author: "Andres Jose Urquijo Parra"
+date: "25/04/2026"
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Universidad Nacional de Colombia
+## Maestría en Geomática
+
+# Introducción
+
+Google Earth Engine (GEE) constituye una de las plataformas más importantes para el análisis geoespacial a escala global, permitiendo acceder, procesar y visualizar grandes volúmenes de información satelital y geográfica en la nube.
+
+El presente taller tuvo como objetivo explorar diferentes colecciones raster y vectoriales disponibles en Earth Engine, integrando datos ambientales, climáticos, topográficos y poblacionales mediante Python y herramientas SIG.
+
+# Objetivos
+
+- Explorar colecciones raster y vectoriales de Google Earth Engine.
+- Implementar visualizaciones dinámicas mediante Folium.
+- Exportar metadatos y serializaciones JSON.
+- Analizar sensores ópticos, radar y modelos derivados.
+- Integrar información geoespacial en flujos reproducibles.
+
+# Metodología
+
+El flujo de trabajo se desarrolló utilizando:
+
+- Docker
+- VSCode
+- Python
+- Google Earth Engine
+- Folium
+- Quarto
+- QGIS
+- ArcGIS Pro
+
+Se trabajó principalmente sobre Bogotá D.C. y sus alrededores, utilizando imágenes satelitales Sentinel, MODIS y productos derivados.
+
+# Sentinel 2
+
+Sentinel 2 corresponde a un sensor óptico multiespectral de alta resolución espacial, útil para análisis de cobertura vegetal, cartografía y monitoreo ambiental.
+
+```{python}
+import ee
+
+ee.Initialize()
+
+unal_punto = ee.Geometry.Point([-74.084, 4.638])
+
+coleccion_s2 = (
+    ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+    .filterBounds(unal_punto)
+    .filterDate('2023-01-01', '2023-12-31')
+)
+
+s2 = ee.Image(coleccion_s2.first())
+
+print(s2.get('system:id').getInfo())
+```
+
+## Características principales
+
+| Característica | Descripción |
+|---|---|
+| Tipo de sensor | Óptico |
+| Resolución espacial | 10 m |
+| Bandas destacadas | RGB, NIR |
+| Aplicaciones | Vegetación, coberturas, agricultura |
+
+# Sentinel 1
+
+Sentinel 1 corresponde a un sensor radar SAR, permitiendo adquirir información incluso bajo nubosidad.
+
+## Diferencias principales
+
+| Sentinel 2 | Sentinel 1 |
+|---|---|
+| Sensor óptico | Radar SAR |
+| Sensible a nubes | Penetra nubosidad |
+| RGB y NIR | Retrodispersión radar |
+| Cobertura visual | Información estructural |
+
+## Aplicaciones Sentinel 1
+
+- Monitoreo de inundaciones
+- Humedad del suelo
+- Detección de cambios
+- Gestión del riesgo
+
+# NDVI
+
+El NDVI es un índice espectral utilizado para evaluar vigor y densidad de vegetación.
+
+## Interpretación
+
+| Valor | Interpretación |
+|---|---|
+| Negativo | Agua / suelo |
+| Cercano a 0 | Vegetación escasa |
+| Alto | Vegetación sana |
+
+## Fórmula NDVI
+
+:contentReference[oaicite:0]{index=0}
+
+# SRTM
+
+SRTM corresponde a un modelo digital de elevación utilizado para representar topografía y relieve.
+
+## Hillshade
+
+El hillshade representa una simulación de iluminación sobre el relieve para mejorar la percepción visual del terreno.
+
+## Aplicaciones SRTM
+
+- Modelos de elevación
+- Análisis topográfico
+- Cuencas hidrográficas
+- Riesgo por deslizamientos
+
+# CHIRPS
+
+CHIRPS es un producto climático de precipitación diaria con resolución aproximada de 5 km.
+
+## Aplicaciones
+
+- Monitoreo climático
+- Gestión del riesgo
+- Agricultura
+- Hidrología
+
+# WorldPop
+
+WorldPop representa modelos de distribución poblacional derivados mediante censos, imágenes satelitales y modelos estadísticos.
+
+## Características
+
+| Característica | Valor |
+|---|---|
+| Tipo | Raster poblacional |
+| Resolución | ~100 m |
+| Cobertura | Global |
+| Aplicaciones | Planeación territorial |
+
+# Open Buildings
+
+Open Buildings es una colección vectorial generada por Google Research mediante inteligencia artificial para identificar huellas de edificaciones.
+
+## Aplicaciones
+
+- Planeación urbana
+- Catastro
+- Riesgo urbano
+- Expansión urbana
+
+# MODIS
+
+MODIS presenta alta resolución temporal y es ampliamente utilizado para monitoreo global de vegetación, incendios y clima.
+
+## Características MODIS
+
+| Característica | Descripción |
+|---|---|
+| Resolución temporal | Alta |
+| Resolución espacial | Media |
+| Cobertura | Global |
+| Aplicaciones | Clima y vegetación |
+
+# Integración con SIG Desktop
+
+Los productos generados en Earth Engine pueden integrarse fácilmente con:
+
+- QGIS
+- ArcGIS Pro
+- GeoJSON
+- Web Services
+- Raster Tiles
+
+# Resultados
+
+Durante el taller se generaron:
+
+- Mapas HTML interactivos.
+- Serializaciones JSON.
+- Metadatos geoespaciales.
+- Visualizaciones raster y vectoriales.
+- Productos compatibles con SIG Desktop.
+
+# Discusión
+
+El trabajo con Google Earth Engine permitió evidenciar la capacidad de procesamiento geoespacial en la nube, facilitando el acceso a grandes volúmenes de información satelital sin necesidad de descargar datasets completos.
+
+Asimismo, se identificaron diferencias importantes entre sensores ópticos y radar, así como entre productos raster continuos y colecciones vectoriales derivadas mediante inteligencia artificial.
+
+# Conclusiones
+
+Google Earth Engine representa una plataforma robusta para el procesamiento geoespacial masivo, integrando análisis raster, vectorial y temporal en entornos reproducibles.
+
+El uso combinado de Python, Docker y Quarto permitió estructurar un flujo moderno de análisis espacial reproducible y portable.
+
+# Anexos
+
+## Archivos HTML generados
+
+- mapas/map_sentinel2.html
+- mapas/map_sentinel1.html
+- mapas/map_ndvi.html
+- mapas/map_srtm.html
+- mapas/map_chirps.html
+- mapas/map_worldpop.html
+- mapas/map_buildings.html
+- mapas/map_modis.html
+
+## Archivos JSON exportados
+
+- data/metadatos_sentinel2.json
+- data/sentinel2_serializado.json
+- data/metadatos_sentinel1.json
+- data/sentinel1_serializado.json
+- data/ndvi_serializado.json
+- data/metadatos_srtm.json
+- data/srtm_serializado.json
+- data/metadatos_chirps.json
+- data/chirps_serializado.json
+- data/metadatos_pop.json
+- data/pop_serializado.json
+- data/metadatos_buildings.json
+- data/buildings_serializado.json
+- data/metadatos_modis.json
+- data/modis_serializado.json
